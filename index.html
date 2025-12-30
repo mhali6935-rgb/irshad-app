@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أيقونة المرشد التربوي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --main: #0d6efd;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #333;
+}
+
+body {
+  margin: 0;
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--main);
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+header p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.dashboard {
+  padding: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: var(--card);
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.stat h2 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--main);
+}
+
+.stat span {
+  font-size: 14px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.menu button {
+  background: var(--card);
+  border: none;
+  border-radius: 15px;
+  padding: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.menu button:hover {
+  background: var(--main);
+  color: #fff;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 15px;
+  color: #777;
+}
+</style>
+</head>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>أيقونة المرشد التربوي</title>
+
+<!-- إعدادات التطبيق للهاتف -->
+<meta name="theme-color" content="#0d6efd">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<!-- أيقونات التطبيق -->
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<!-- ملف PWA -->
+<link rel="manifest" href="manifest.json">
+
+<!-- الخط -->
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+<body>
+
+<header>
+  <h1>أيقونة المرشد التربوي</h1>
+  <p>المرحلة الابتدائية – وزارة التربية</p>
+</header>
+
+<div class="dashboard">
+
+  <!-- إحصائيات -->
+  <div class="stats">
+    <div class="stat">
+      <h2 id="cases">0</h2>
+      <span>الحالات المسجلة</span>
+    </div>
+    <div class="stat">
+      <h2 id="students">0</h2>
+      <span>طلاب المتابعة</span>
+    </div>
+    <div class="stat">
+      <h2 id="absence">0</h2>
+      <span>غياب متكرر</span>
+    </div>
+  </div>
+
+  <!-- القائمة -->
+  <div class="menu">
+<button onclick="location.href='cases.html'">📂 سجل الحالات</button>
+<button onclick="location.href='forms.html'">🗂 النماذج الإرشادية</button>
+    <button onclick="alert('قريباً')">📅 الخطط الإرشادية</button>
+    <button onclick="alert('قريباً')">📖 دليل المرشد</button>
+    <button onclick="alert('قريباً')">🧒 سجل الغياب</button>
+    <button onclick="alert('قريباً')">ℹ️ معلومات المرشد</button>
+  </div>
+
+</div>
+
+<footer>
+  جميع الحقوق محفوظة © 2025
+</footer>
+
+</body>
+</html>

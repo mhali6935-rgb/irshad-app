@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سجل الحالات الطلابية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+}
+
+header {
+  background: #0d6efd;
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+}
+
+.container {
+  padding: 15px;
+}
+
+input, select, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+button {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+.case {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.case small {
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>📂 سجل الحالات الطلابية</h2>
+</header>
+
+<div class="container">
+
+  <h3>➕ إضافة حالة جديدة</h3>
+
+  <input type="text" id="name" placeholder="اسم الطالب">
+  <input type="text" id="class" placeholder="الصف / الشعبة">
+  <input type="text" id="teacher" placeholder="اسم المعلم">
+
+  <select id="type">
+    <option value="">اختر نوع الحالة</option>
+    <option>سلوك عدواني</option>
+    <option>خجل وانطواء</option>
+    <option>ضعف تحصيل</option>
+    <option>غياب متكرر</option>
+    <option>مشاكل أسرية</option>
+    <option>أخرى</option>
+  </select>
+
+  <textarea id="action" placeholder="الإجراء الإرشادي"></textarea>
+
+  <button onclick="saveCase()">💾 حفظ الحالة</button>
+
+  <hr>
+
+  <h3>📋 الحالات المسجلة</h3>
+  <div id="casesList"></div>
+
+</div>
+
+<script>
+let cases = JSON.parse(localStorage.getItem("cases")) || [];
+
+function saveCase() {
+  const student = {
+    name: name.value,
+    class: document.getElementById("class").value,
+    teacher: teacher.value,
+    type: type.value,
+    action: action.value,
+    date: new Date().toLocaleDateString("ar-IQ")
+  };
+
+  if (!student.name || !student.type) {
+    alert("يرجى إدخال اسم الطالب ونوع الحالة");
+    return;
+  }
+
+  cases.push(student);
+  localStorage.setItem("cases", JSON.stringify(cases));
+  clearForm();
+  renderCases();
+}
+
+function renderCases() {
+  casesList.innerHTML = "";
+  cases.forEach((c, i) => {
+    casesList.innerHTML += `
+      <div class="case">
+        <strong>${c.name}</strong> – ${c.class}<br>
+        <small>نوع الحالة: ${c.type}</small><br>
+        <small>المعلم: ${c.teacher}</small><br>
+        <small>الإجراء: ${c.action}</small><br>
+        <small>التاريخ: ${c.date}</small>
+      </div>
+    `;
+  });
+}
+
+function clearForm() {
+  name.value = "";
+  document.getElementById("class").value = "";
+  teacher.value = "";
+  type.value = "";
+  action.value = "";
+}
+
+renderCases();
+</script>
+
+</body>
+</html>
